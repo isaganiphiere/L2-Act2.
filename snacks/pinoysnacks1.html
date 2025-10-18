@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinoy Snack Order</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .snack-form {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .snack-form img {
+            width: 100px;
+            height: 100px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="number"], input[type="text"] {
+            padding: 5px;
+            width: 100px;
+        }
+        button {
+            padding: 5px 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .response {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Pinoy Snack Order Form</h1>
+
+    
+    <div class="snack-form" id="form-choco-nut">
+        <h3>Choco Nut - ?20</h3>
+        <img src="C:\Users\Pheona\Pictures\Chocnut_01.jpg" alt="Choco Nut">
+        <div class="form-group">
+            <label for="cash-choco-nut">Cash:</label>
+            <input type="number" id="cash-choco-nut" name="cash" placeholder="Enter cash">
+        </div>
+        <div class="form-group">
+            <label for="quantity-choco-nut">Quantity:</label>
+            <input type="number" id="quantity-choco-nut" name="quantity" placeholder="Enter quantity">
+        </div>
+        <button type="button" onclick="submitOrder('choco-nut')">Order</button>
+        <div class="response" id="response-choco-nut"></div>
+    </div>
+
+
+    <div class="snack-form" id="form-presto-funwich">
+        <h3>Presto Funwich - ?15</h3>
+        <img src="C:\Users\Pheona\Pictures\Funwich.jpg" alt="Presto Funwich">
+        <div class="form-group">
+            <label for="cash-presto-funwich">Cash:</label>
+            <input type="number" id="cash-presto-funwich" name="cash" placeholder="Enter cash">
+        </div>
+        <div class="form-group">
+            <label for="quantity-presto-funwich">Quantity:</label>
+            <input type="number" id="quantity-presto-funwich" name="quantity" placeholder="Enter quantity">
+        </div>
+        <button type="button" onclick="submitOrder('presto-funwich')">Order</button>
+        <div class="response" id="response-presto-funwich"></div>
+    </div>
+
+   
+    <div class="snack-form" id="form-twin-pops">
+        <h3>Nestle's Twin Pops - ?25</h3>
+        <img src="C:\Users\Pheona\Pictures\twin-pop-chocolate.jpg" alt="Nestle's Twin Pops">
+        <div class="form-group">
+            <label for="cash-twin-pops">Cash:</label>
+            <input type="number" id="cash-twin-pops" name="cash" placeholder="Enter cash">
+        </div>
+        <div class="form-group">
+            <label for="quantity-twin-pops">Quantity:</label>
+            <input type="number" id="quantity-twin-pops" name="quantity" placeholder="Enter quantity">
+        </div>
+        <button type="button" onclick="submitOrder('twin-pops')">Order</button>
+        <div class="response" id="response-twin-pops"></div>
+    </div>
+
+    <script>
+        // prices for snack
+        const prices = {
+            "choco-nut": 20,       
+            "presto-funwich": 15, 
+            "twin-pops": 25      
+        };
+
+        
+        function submitOrder(snack) {
+            const cash = document.getElementById(`cash-${snack}`).value;
+            const quantity = document.getElementById(`quantity-${snack}`).value;
+
+            
+            if (!cash || !quantity || cash <= 0 || quantity <= 0) {
+                document.getElementById(`response-${snack}`).innerText = "Please enter valid values for cash and quantity.";
+                return;
+            }
+
+            
+            const totalPrice = prices[snack] * quantity;
+
+            if (cash < totalPrice) {
+                document.getElementById(`response-${snack}`).innerText = "Insufficient funds.";
+            } else {
+                const change = cash - totalPrice;
+                document.getElementById(`response-${snack}`).innerText = `Transaction Successful! Change: ?${change.toFixed(2)}`;
+            }
+        }
+    </script>
+
+</body>
+</html>
